@@ -28,6 +28,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { processApplicationAndEncode } from "@/app/actions";
 
 const formSchema = z.object({
   // Borrower
@@ -76,20 +77,31 @@ export function ApplicationForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     toast({
       title: "Processing Application...",
       description: "Running matching engine. This may take a moment.",
     });
 
-    // Simulate API call and redirect
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // In a real app, you would get the new application ID from the API response
-      const newAppId = "app-001"; 
-      router.push(`/applications/${newAppId}`);
-    }, 2000);
+    const formData = new FormData();
+    Object.entries(values).forEach(([key, value]) => {
+      formData.append(key, String(value));
+    });
+
+    const result = await processApplicationAndEncode(formData);
+
+    setIsSubmitting(false);
+
+    if (result.data) {
+        router.push(`/applications/results?data=${result.data}`);
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: result.error || "An unknown error occurred.",
+        });
+    }
   }
 
   return (

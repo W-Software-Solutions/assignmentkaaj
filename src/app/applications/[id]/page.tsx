@@ -27,13 +27,12 @@ import {
   Calendar,
   CheckCircle2,
   DollarSign,
-  Sparkles,
   User,
   XCircle,
 } from 'lucide-react';
 import type { MatchResult } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
+import { AiRecommendation } from './ai-recommendation';
 
 function LenderResultCard({ result }: { result: MatchResult }) {
   const lender = getLenderById(result.lenderId);
@@ -164,19 +163,7 @@ export default function ApplicationDetailsPage({ params }: { params: { id: strin
         </Card>
       </div>
 
-      <Card className="bg-primary/5 border-primary/20">
-        <CardHeader className="flex flex-row items-start gap-4">
-            <div className="p-2 bg-primary/10 rounded-full">
-                <Sparkles className="w-6 h-6 text-primary" />
-            </div>
-            <div>
-                <CardTitle className="text-primary">Streamlined Recommendations</CardTitle>
-                <CardDescription className="text-foreground/80">
-                    Based on the application, <strong>{matchedLenders[0] && getLenderById(matchedLenders[0].lenderId)?.name}</strong> offers the highest compatibility due to strong alignment on credit and business history. Consider focusing your efforts here for the quickest approval time.
-                </CardDescription>
-            </div>
-        </CardHeader>
-      </Card>
+      <AiRecommendation application={application} />
 
       <Tabs defaultValue="matched" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
