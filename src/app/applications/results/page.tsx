@@ -2,7 +2,6 @@
 
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useMemo } from 'react';
-import { getLenderById } from '@/lib/data';
 import {
   Card,
   CardContent,
@@ -27,6 +26,7 @@ import type { LoanApplication } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LenderResultCard } from '@/components/lender-result-card';
+import { AiRecommendationLoader } from './ai-recommendation-loader';
 
 
 function ResultsDisplay() {
@@ -115,19 +115,21 @@ function ResultsDisplay() {
             </Card>
         </div>
 
-         <Card className="bg-primary/5 border-primary/20">
-            <CardHeader className="flex flex-row items-start gap-4">
-                <div className="p-2 bg-primary/10 rounded-full">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                    <CardTitle className="text-primary">Streamlined Recommendations</CardTitle>
-                    <CardDescription className="text-foreground/80">
-                        AI recommendations for new applications will be available soon. For now, please review the matches below.
-                    </CardDescription>
-                </div>
-            </CardHeader>
-        </Card>
+        <Suspense fallback={
+             <Card className="bg-primary/5 border-primary/20">
+                <CardHeader className="flex flex-row items-start gap-4">
+                    <div className="p-2 bg-primary/10 rounded-full">
+                        <Sparkles className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                        <CardTitle className="text-primary">Streamlined Recommendations</CardTitle>
+                        <Skeleton className="h-4 w-full max-w-lg mt-2" />
+                    </div>
+                </CardHeader>
+            </Card>
+        }>
+            <AiRecommendationLoader application={application} />
+        </Suspense>
         
         <Tabs defaultValue="matched" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
