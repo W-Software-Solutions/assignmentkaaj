@@ -1,4 +1,4 @@
-import { PolicyParser } from "./policy-parser";
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function NewLenderPage() {
   return (
@@ -6,7 +6,16 @@ export default function NewLenderPage() {
       <div className="flex items-center">
         <h1 className="font-semibold text-lg md:text-2xl">Add New Lender</h1>
       </div>
-      <PolicyParser />
+      <Card>
+        <CardHeader>
+            <CardTitle>Managing Lenders</CardTitle>
+            <CardDescription>
+                To add, edit, or remove lender policies, please modify the `lenders` array in the following file:
+                <pre className="mt-4 p-2 bg-muted rounded-md text-sm">src/lib/data.ts</pre>
+                This file serves as the central data source for all lender information in the application.
+            </CardDescription>
+        </CardHeader>
+      </Card>
     </main>
   );
 }

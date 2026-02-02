@@ -20,7 +20,6 @@ import {
   User,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { AiRecommendation } from './ai-recommendation';
 import { LenderResultCard } from '@/components/lender-result-card';
 
 export default function ApplicationDetailsPage({ params }: { params: { id: string } }) {
@@ -86,8 +85,6 @@ export default function ApplicationDetailsPage({ params }: { params: { id: strin
           </CardContent>
         </Card>
       </div>
-
-      <AiRecommendation application={application} />
 
       <Tabs defaultValue="matched" className="w-full">
         <TabsList className="grid w-full grid-cols-2">

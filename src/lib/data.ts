@@ -2,104 +2,130 @@ import type { Lender, LoanApplication, MatchResult } from './types';
 
 const lenders: Lender[] = [
   {
-    id: 'stearns-bank',
-    name: 'Stearns Bank',
-    logoId: 'stearns-bank-logo',
-    focus: 'Equipment Finance',
+    id: 'citizens-bank-tier-1',
+    name: 'Citizens Bank',
+    logoId: 'citizens-bank-logo',
+    focus: 'Tier 1: General Program',
     policy: {
       general: [
-        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 25000 },
-        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 500000 },
+        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 75000 },
         { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 2 },
       ],
       credit: [
-        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 680 },
-        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 700 },
+        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 700 },
       ],
       restrictions: [
-        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ['Cannabis', 'Firearms'] },
-        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ['NV', 'AK'] },
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: [
+            "Class 8 Trucks", "Class 8 Trailers", "Dump Trucks", "Medium Duty Trucks", "Light Duty Trucks",
+            "Construction Equipment", "Automotive Repair Equipment", "Copy Machines", "Office Equipment",
+            "Restaurant Equipment", "Commercial Lawn/Turf Equipment", "Farm Equipment",
+            "Audio/Visual Equipment", "Medical Equipment", "Janitorial Equipment",
+            "Machine Tools", "Material Handling Equipment"
+        ]},
+        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ['CA'] },
+        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ['Cannabis', 'Straw purchase/investor deals'] },
       ],
     },
   },
   {
-    id: 'apex-commercial-capital',
-    name: 'Apex Commercial Capital',
-    logoId: 'apex-capital-logo',
-    focus: 'Broker Guidelines',
+    id: 'citizens-bank-tier-2',
+    name: 'Citizens Bank',
+    logoId: 'citizens-bank-logo',
+    focus: 'Tier 2: Start up Program',
     policy: {
       general: [
-        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 10000 },
-        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 250000 },
-        { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 0.5 },
+        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 50000 },
+        { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 0 },
       ],
       credit: [
-        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 640 },
-        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 650 },
+        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 700 },
       ],
       restrictions: [
-        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ['Adult Entertainment'] },
-        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: [] },
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: ["Trucking", "General Equipment"] },
+        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ['CA'] },
+        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ['Cannabis'] },
       ],
     },
   },
   {
-    id: 'advantage-plus-financing',
-    name: 'Advantage+ Financing',
-    logoId: 'advantage-plus-logo',
-    focus: 'Broker ICP ($75K non-trucking)',
+    id: 'falcon-equipment-finance-standard',
+    name: 'Falcon Equipment Finance',
+    logoId: 'falcon-finance-logo',
+    focus: 'Standard Rates & Programs',
     policy: {
       general: [
         { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 15000 },
+        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 350000 },
+        { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 3 },
+      ],
+      credit: [
+        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 680 },
+        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 660 },
+      ],
+      restrictions: [
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: [ "Trucking", "Logging", "Commercial Transactions", "Manufacturing", "Machine Tools", "Woodworking", "Class 8 trucks and trailers", "Reefer trailers" ] },
+      ],
+    },
+  },
+    {
+    id: 'advantage-plus-financing-non-trucking',
+    name: 'Advantage+ Financing',
+    logoId: 'advantage-plus-logo',
+    focus: 'Broker Ideal Customer Profile (Non-Trucking)',
+    policy: {
+      general: [
+        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 10000 },
         { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 75000 },
         { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 3 },
       ],
       credit: [
-        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 720 },
-        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 750 },
+        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 680 },
       ],
       restrictions: [
-        { key: 'restrictedEquipment', name: 'Restricted Equipment', type: 'notIn', value: ['Trucks'] },
-        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ['LA'] },
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: ["General Business Equipment"] },
+        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ["Trucking"] },
       ],
     },
   },
   {
-    id: 'citizens-bank',
-    name: 'Citizens Bank',
-    logoId: 'citizens-bank-logo',
-    focus: '2025 Equipment Finance Program',
+    id: 'apex-commercial-capital-a-rates',
+    name: 'Apex Commercial Capital',
+    logoId: 'apex-capital-logo',
+    focus: 'Standard Pricing (A Rates)',
     policy: {
       general: [
-        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 50000 },
-        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 1000000 },
+        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 10000 },
+        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 500000 },
         { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 5 },
       ],
       credit: [
         { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 700 },
-        { key: 'hasBankruptcy', name: 'No Bankruptcy', type: 'equals', value: false },
+        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 660 },
       ],
       restrictions: [
-        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: ['Gaming', 'Speculative Real Estate'] },
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: [ "Arbor/Landscaping", "Industrial Machinery", "Automotive Repair", "Machine Tools", "Construction/Trade Contractors", "Medical/Dental/Veterinarian", "Commercial/Industrial Cleaning", "Vocational Trucks", "Forklifts", "Waste Management" ] },
+        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ["CA", "NV", "ND", "VT"] },
+        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: [ "Trucking (Local & Long Haul)", "Aircrafts/Boats", "ATMS", "Audio/Visual", "Cannabis", "Casino/Gambling", "Churches/Non-profits", "Copiers", "Electric Vehicles", "Fad Medical", "Furniture", "Kiosks", "Leasehold Improvements", "Logging Equipment", "Nail Salons", "Petroleum Industry (Oil/Gas)", "Tanning Beds" ] },
       ],
     },
   },
   {
-    id: 'falcon-equipment-finance',
-    name: 'Falcon Equipment Finance',
-    logoId: 'falcon-finance-logo',
-    focus: 'Rates & Programs',
+    id: 'stearns-bank-tier-1',
+    name: 'Stearns Bank',
+    logoId: 'stearns-bank-logo',
+    focus: 'Equipment Finance Tier 1',
     policy: {
       general: [
-        { key: 'minLoanAmount', name: 'Minimum Loan Amount', type: 'min', value: 5000 },
-        { key: 'maxLoanAmount', name: 'Maximum Loan Amount', type: 'max', value: 150000 },
-        { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 1 },
+        { key: 'minTimeInBusiness', name: 'Minimum Time in Business (Years)', type: 'min', value: 3 },
       ],
       credit: [
-        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 660 },
+        { key: 'minFico', name: 'Minimum FICO Score', type: 'min', value: 725 },
+        { key: 'minPayNet', name: 'Minimum PayNet Score', type: 'min', value: 685 },
       ],
       restrictions: [
-        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: ['Construction', 'Manufacturing', 'Transportation'] },
+        { key: 'allowedEquipment', name: 'Allowed Equipment', type: 'in', value: ["Essential Use Equipment"] },
+        { key: 'restrictedStates', name: 'Restricted States', type: 'notIn', value: ["Foreign Country"] },
+        { key: 'restrictedIndustries', name: 'Restricted Industries', type: 'notIn', value: [ "Gaming/Gambling", "Hazmat", "Oil & Gas", "MSBS", "Adult Entertainment", "Non-Essential Use", "Weapons/Firearms", "Beauty/Tanning Salons", "Tattoo/Piercing", "Aesthetic", "Real Estate", "OTR", "Restaurants", "Car Wash" ] },
       ],
     },
   },
@@ -113,41 +139,9 @@ const applications: LoanApplication[] = [
     guarantor: { fico: 750, hasBankruptcy: false, hasJudgements: false },
     businessCredit: { payNetScore: 760 },
     loan: { amount: 120000, term: 48, equipmentType: 'Excavator', equipmentValue: 150000 },
-    status: 'Matched',
+    status: 'Pending',
     date: '2024-05-10',
-    matchResults: [
-      {
-        lenderId: 'stearns-bank',
-        isEligible: true,
-        fitScore: 92,
-        program: 'Prime Equipment',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 680', isMet: true, required: '680+', actual: '750' },
-          { criterion: 'Time in Business', description: 'Minimum 2 years in business', isMet: true, required: '2+ years', actual: '5 years' },
-          { criterion: 'Loan Amount', description: 'Between $25k and $500k', isMet: true, required: '$25k - $500k', actual: '$120k' },
-        ],
-      },
-      {
-        lenderId: 'citizens-bank',
-        isEligible: true,
-        fitScore: 85,
-        program: 'Established Business Tier',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 700', isMet: true, required: '700+', actual: '750' },
-          { criterion: 'Time in Business', description: 'Minimum 5 years in business', isMet: true, required: '5+ years', actual: '5 years' },
-        ],
-      },
-      {
-        lenderId: 'advantage-plus-financing',
-        isEligible: false,
-        fitScore: 30,
-        program: 'N/A',
-        reasons: [
-          { criterion: 'Loan Amount', description: 'Maximum loan of $75k', isMet: false, required: '< $75,000', actual: '$120,000' },
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 720', isMet: true, required: '720+', actual: '750' },
-        ],
-      },
-    ],
+    matchResults: [],
   },
   {
     id: 'app-002',
@@ -155,40 +149,9 @@ const applications: LoanApplication[] = [
     guarantor: { fico: 670, hasBankruptcy: false, hasJudgements: false },
     businessCredit: { payNetScore: 680 },
     loan: { amount: 60000, term: 36, equipmentType: 'Truck', equipmentValue: 80000 },
-    status: 'Matched',
+    status: 'Pending',
     date: '2024-05-12',
-    matchResults: [
-      {
-        lenderId: 'apex-commercial-capital',
-        isEligible: true,
-        fitScore: 88,
-        program: 'Startup Fleet',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 640', isMet: true, required: '640+', actual: '670' },
-          { criterion: 'Time in Business', description: 'Minimum 0.5 years in business', isMet: true, required: '0.5+ years', actual: '1 year' },
-        ],
-      },
-      {
-        lenderId: 'falcon-equipment-finance',
-        isEligible: true,
-        fitScore: 75,
-        program: 'Standard Program',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 660', isMet: true, required: '660+', actual: '670' },
-          { criterion: 'Equipment Type', description: 'Transportation is an allowed equipment type', isMet: true, required: 'Allowed', actual: 'Allowed' },
-        ],
-      },
-      {
-        lenderId: 'stearns-bank',
-        isEligible: false,
-        fitScore: 40,
-        program: 'N/A',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 680', isMet: false, required: '680+', actual: '670' },
-          { criterion: 'Time in Business', description: 'Minimum 2 years in business', isMet: false, required: '2+ years', actual: '1 year' },
-        ],
-      },
-    ],
+    matchResults: [],
   },
   {
     id: 'app-003',
@@ -196,29 +159,9 @@ const applications: LoanApplication[] = [
     guarantor: { fico: 780, hasBankruptcy: false, hasJudgements: false },
     businessCredit: { payNetScore: 790 },
     loan: { amount: 200000, term: 60, equipmentType: 'Farming Equipment', equipmentValue: 250000 },
-    status: 'Rejected',
+    status: 'Pending',
     date: '2024-05-15',
-    matchResults: [
-      {
-        lenderId: 'stearns-bank',
-        isEligible: false,
-        fitScore: 10,
-        program: 'N/A',
-        reasons: [
-          { criterion: 'Industry', description: 'Cannabis is a restricted industry', isMet: false, required: 'Not Cannabis', actual: 'Cannabis' },
-        ],
-      },
-      {
-        lenderId: 'citizens-bank',
-        isEligible: true,
-        fitScore: 70,
-        program: 'Specialty Program',
-        reasons: [
-          { criterion: 'FICO Score', description: 'Minimum FICO Score of 700', isMet: true, required: '700+', actual: '780' },
-          { criterion: 'Time in Business', description: 'Minimum 5 years in business', isMet: false, required: '5+ years', actual: '4 years' },
-        ],
-      },
-    ],
+    matchResults: [],
   },
 ];
 
@@ -227,7 +170,21 @@ export function getApplications(): LoanApplication[] {
 }
 
 export function getApplicationById(id: string): LoanApplication | undefined {
-  return applications.find((app) => app.id === id);
+  // For existing applications, we need to run the matching engine on the fly
+  // as the match results are not persisted.
+  const app = applications.find((app) => app.id === id);
+  if (app && app.matchResults.length === 0) {
+    const { runMatchingEngine } = require('./matching-engine');
+    const appData = {
+        borrower: app.borrower,
+        guarantor: app.guarantor,
+        businessCredit: app.businessCredit,
+        loan: app.loan,
+    };
+    app.matchResults = runMatchingEngine(appData);
+    app.status = app.matchResults.some(m => m.isEligible) ? 'Matched' : 'Rejected';
+  }
+  return app;
 }
 
 export function getLenders(): Lender[] {

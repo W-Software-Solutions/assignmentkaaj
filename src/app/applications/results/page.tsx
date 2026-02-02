@@ -19,14 +19,12 @@ import {
   Building,
   Calendar,
   DollarSign,
-  Sparkles,
   User,
 } from 'lucide-react';
 import type { LoanApplication } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LenderResultCard } from '@/components/lender-result-card';
-import { AiRecommendationLoader } from './ai-recommendation-loader';
 
 
 function ResultsDisplay() {
@@ -114,22 +112,6 @@ function ResultsDisplay() {
                 </CardContent>
             </Card>
         </div>
-
-        <Suspense fallback={
-             <Card className="bg-primary/5 border-primary/20">
-                <CardHeader className="flex flex-row items-start gap-4">
-                    <div className="p-2 bg-primary/10 rounded-full">
-                        <Sparkles className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                        <CardTitle className="text-primary">Streamlined Recommendations</CardTitle>
-                        <Skeleton className="h-4 w-full max-w-lg mt-2" />
-                    </div>
-                </CardHeader>
-            </Card>
-        }>
-            <AiRecommendationLoader application={application} />
-        </Suspense>
         
         <Tabs defaultValue="matched" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
@@ -182,7 +164,7 @@ export default function ApplicationResultsPage() {
                     <Skeleton className="h-24" />
                     <Skeleton className="h-24" />
                 </div>
-                <Skeleton className="h-32" />
+                <Skeleton className="h-20" />
                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     <Skeleton className="h-64" />
                     <Skeleton className="h-64" />
