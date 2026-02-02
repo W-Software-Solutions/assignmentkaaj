@@ -23,12 +23,20 @@ export type Loan = {
   equipmentValue: number;
 };
 
+export type PolicyCriterion = {
+  key: string;
+  name: string;
+  type: 'min' | 'max' | 'equals' | 'in' | 'notIn';
+  value: any;
+};
+
 export type CriterionResult = {
   criterion: string;
   description: string;
   isMet: boolean;
   required: string;
   actual: string;
+  type: PolicyCriterion['type'];
 };
 
 export type MatchResult = {
@@ -48,13 +56,6 @@ export type LoanApplication = {
   status: 'Matched' | 'Pending' | 'Rejected';
   date: string;
   matchResults: MatchResult[];
-};
-
-export type PolicyCriterion = {
-  key: string;
-  name: string;
-  type: 'min' | 'max' | 'equals' | 'in' | 'notIn';
-  value: any;
 };
 
 export type Lender = {

@@ -35,7 +35,7 @@ export default function LendersPage() {
       <div className="flex items-center">
         <h1 className="font-semibold text-lg md:text-2xl">Lender Policies</h1>
         <Button asChild size="sm" className="ml-auto gap-1">
-          <Link href="#">
+          <Link href="/lenders/new">
             Add Lender
             <PlusCircle className="h-4 w-4" />
           </Link>

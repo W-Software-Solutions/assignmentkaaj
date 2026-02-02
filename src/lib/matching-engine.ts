@@ -100,6 +100,7 @@ export function runMatchingEngine(appData: ApplicationData): MatchResult[] {
                 isMet: result.isMet,
                 required: result.required,
                 actual: result.actual,
+                type: criterion.type,
             };
         });
 

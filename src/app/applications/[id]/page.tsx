@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import { getApplicationById, getLenderById } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getApplicationById } from '@/lib/data';
 import {
   Card,
   CardContent,
@@ -9,13 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Progress } from '@/components/ui/progress';
 import {
   Tabs,
   TabsContent,
@@ -25,79 +16,12 @@ import {
 import {
   Building,
   Calendar,
-  CheckCircle2,
   DollarSign,
   User,
-  XCircle,
 } from 'lucide-react';
-import type { MatchResult } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { AiRecommendation } from './ai-recommendation';
-
-function LenderResultCard({ result }: { result: MatchResult }) {
-  const lender = getLenderById(result.lenderId);
-  if (!lender) return null;
-
-  const logo = PlaceHolderImages.find((img) => img.id === lender.logoId);
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            {logo ? (
-              <Image
-                src={logo.imageUrl}
-                alt={logo.description}
-                width={120}
-                height={24}
-                className="object-contain h-6 mb-2"
-                data-ai-hint={logo.imageHint}
-              />
-            ) : (
-              <CardTitle>{lender.name}</CardTitle>
-            )}
-            <CardDescription>{result.program}</CardDescription>
-          </div>
-          <div className="text-right">
-            <p className="text-sm font-medium text-muted-foreground">Fit Score</p>
-            <p className="text-2xl font-bold">{result.fitScore}%</p>
-          </div>
-        </div>
-        <Progress value={result.fitScore} className="w-full h-2 mt-2" />
-      </CardHeader>
-      <CardContent>
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="item-1">
-            <AccordionTrigger>Criteria Breakdown</AccordionTrigger>
-            <AccordionContent>
-              <ul className="space-y-2 text-sm">
-                {result.reasons.map((reason) => (
-                  <li key={reason.criterion} className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      {reason.isMet ? (
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
-                      ) : (
-                        <XCircle className="h-4 w-4 text-destructive" />
-                      )}
-                      <span>{reason.criterion}</span>
-                    </div>
-                    <div className="text-right text-muted-foreground">
-                      <span className={reason.isMet ? 'text-green-600' : 'text-destructive'}>
-                        {reason.actual}
-                      </span>
-                      <span className="text-xs"> (Req: {reason.required})</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </CardContent>
-    </Card>
-  );
-}
+import { LenderResultCard } from '@/components/lender-result-card';
 
 export default function ApplicationDetailsPage({ params }: { params: { id: string } }) {
   const application = getApplicationById(params.id);
