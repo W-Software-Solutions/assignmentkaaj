@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "stearns-bank-logo",
+      "description": "Logo for Stearns Bank",
+      "imageUrl": "https://images.unsplash.com/photo-1679317932396-cae5f94067ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFuayUyMGxvZ298ZW58MHx8fHwxNzcwMDIxMzU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bank logo"
+    },
+    {
+      "id": "apex-capital-logo",
+      "description": "Logo for Apex Commercial Capital",
+      "imageUrl": "https://images.unsplash.com/photo-1651221436727-28b9c922db97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmaW5hbmNlJTIwbG9nb3xlbnwwfHx8fDE3NzAwNjQ5MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "finance logo"
+    },
+    {
+      "id": "advantage-plus-logo",
+      "description": "Logo for Advantage+ Financing",
+      "imageUrl": "https://images.unsplash.com/photo-1634578198204-a3a28778cfb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsb2dvfGVufDB8fHx8MTc3MDAzNzY2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern logo"
+    },
+    {
+      "id": "citizens-bank-logo",
+      "description": "Logo for Citizens Bank",
+      "imageUrl": "https://images.unsplash.com/photo-1765551097125-7b63cc19db13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3Jwb3JhdGUlMjBsb2dvfGVufDB8fHx8MTc2OTk0ODA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate logo"
+    },
+    {
+      "id": "falcon-finance-logo",
+      "description": "Logo for Falcon Equipment Finance",
+      "imageUrl": "https://images.unsplash.com/photo-1760574740388-870d93c658a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib2xkJTIwbG9nb3xlbnwwfHx8fDE3NzAwNzUwNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bold logo"
+    }
+  ]
 }
