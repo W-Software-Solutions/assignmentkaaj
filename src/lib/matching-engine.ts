@@ -57,11 +57,13 @@ function checkCriterion(appData: ApplicationData, criterion: PolicyCriterion): {
             required = `${value}`;
             break;
         case 'in':
-            isMet = value.some((v: string) => v.toLowerCase() === appValue.toLowerCase());
+            // Case-insensitive check
+            isMet = Array.isArray(value) && value.some((v: string) => v.toLowerCase().includes(appValue.toLowerCase()));
             required = `In [${value.join(', ')}]`;
             break;
         case 'notIn':
-            isMet = !value.some((v: string) => v.toLowerCase() === appValue.toLowerCase());
+             // Case-insensitive check
+            isMet = !Array.isArray(value) || !value.some((v: string) => v.toLowerCase() === appValue.toLowerCase());
             required = `Not in [${value.join(', ')}]`;
             break;
     }
@@ -87,11 +89,23 @@ export function runMatchingEngine(appData: ApplicationData): MatchResult[] {
         let isEligible = true;
 
         const reasons = allCriteria.map(criterion => {
+            // Handle null/undefined values for criteria which means they are not applicable
+            if (criterion.value === null || criterion.value === undefined) {
+                metCriteriaCount++; // Assume a null criterion is a met criterion
+                return {
+                    criterion: criterion.name,
+                    description: '',
+                    isMet: true,
+                    required: 'N/A',
+                    actual: 'N/A',
+                    type: criterion.type,
+                };
+            }
+
             const result = checkCriterion(appData, criterion);
             if (result.isMet) {
                 metCriteriaCount++;
             } else {
-                // Any single failure of a required criterion makes the lender ineligible
                 isEligible = false;
             }
             return {
@@ -104,8 +118,8 @@ export function runMatchingEngine(appData: ApplicationData): MatchResult[] {
             };
         });
 
-        // If not eligible, fit score is 0. Otherwise, it's based on met criteria.
-        const fitScore = isEligible ? Math.round((metCriteriaCount / allCriteria.length) * 100) : 0;
+        // The fit score is the percentage of criteria met.
+        const fitScore = Math.round((metCriteriaCount / allCriteria.length) * 100);
         
         results.push({
             lenderId: lender.id,
