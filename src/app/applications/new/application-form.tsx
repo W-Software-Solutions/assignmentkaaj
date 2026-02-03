@@ -123,7 +123,8 @@ export function ApplicationForm() {
 
   type FieldName = keyof z.infer<typeof formSchema>;
 
-  const nextStep = async () => {
+  const nextStep = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     const fields = steps[currentStep].fields as FieldName[];
     const output = await form.trigger(fields, { shouldFocus: true });
   
@@ -134,7 +135,8 @@ export function ApplicationForm() {
     }
   };
   
-  const prevStep = () => {
+  const prevStep = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     if (currentStep > 0) {
       setCurrentStep(step => step - 1);
     }
